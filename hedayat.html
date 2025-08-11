@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Finance Services — Demo Site</title>
+  <meta name="description" content="Static demo homepage for learning and prototyping." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#0b6df0;--dark:#0b2540;--muted:#6b7280}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.4;margin:0;color:var(--dark)}
+    header{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:40}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700}
+    .brand img{height:40px}
+    .navlinks{display:flex;gap:18px;align-items:center}
+    .navlinks a{color:var(--dark);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center;padding:48px 0}
+    .hero h1{font-size:32px;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .search-card{background:#f8fafc;border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(11,45,80,0.05)}
+    .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:22px}
+    .card{background:#fff;padding:16px;border-radius:10px;border:1px solid #f0f3f8}
+    .card h3{margin:0 0 6px;font-size:16px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .testimonials{margin:40px 0}
+    .testimonial-list{display:flex;gap:16px;overflow:hidden}
+    .testimonial{min-width:300px;background:#fff;padding:16px;border-radius:10px;border:1px solid #f0f3f8}
+    .test-footer{display:flex;gap:12px;align-items:center;margin-top:10px}
+    .avatar{width:44px;height:44px;border-radius:999px;background:#e6eefc;display:inline-block}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .faq-item{background:#fff;padding:14px;border-radius:8px;border:1px solid #f0f3f8}
+    .footer{background:#061228;color:#bcd1ff;padding:34px 0;margin-top:36px}
+    .footer a{color:inherit;text-decoration:none}
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .two-col{grid-template-columns:1fr}
+      .testimonial-list{overflow-x:auto;padding-bottom:8px}
+      .navlinks{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">
+          <img src="https://via.placeholder.com/140x40?text=Logo" alt="logo">
+          <div>FINANCE DEMO</div>
+        </div>
+        <div class="navlinks">
+          <a href="#services">Services</a>
+          <a href="#blogs">Blogs</a>
+          <a href="#faq">FAQ</a>
+          <a class="cta" href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Your Finance Partner for Smart Money Moves</h1>
+        <p>We simplify tax, accounting and compliance so startups and SMEs can focus on growth.</p>
+
+        <div class="services-grid">
+          <div class="card">
+            <h3>Company Registration</h3>
+            <p>Quick, simple registration to launch your dream.</p>
+          </div>
+          <div class="card">
+            <h3>GST Registration</h3>
+            <p>Fast GST onboarding and support across regions.</p>
+          </div>
+          <div class="card">
+            <h3>GST Filing</h3>
+            <p>Monthly/Quarterly filing—accuracy and compliance assured.</p>
+          </div>
+          <div class="card">
+            <h3>Trademark Registration</h3>
+            <p>Protect your brand identity with hassle-free filing.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="search-card">
+        <strong>Quick Enquiry</strong>
+        <p style="color:var(--muted);font-size:14px">Tell us what you need — we'll get back to you.</p>
+        <form onsubmit="event.preventDefault();alert('Thanks! (Static demo)')">
+          <div style="margin-bottom:10px">
+            <input placeholder="Your name" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc">
+          </div>
+          <div style="margin-bottom:10px">
+            <input placeholder="Phone or email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc">
+          </div>
+          <div style="margin-bottom:10px">
+            <select style="width:100%;padding:10px;border-radius:8px;border:1px solid #e6eefc">
+              <option>I'm interested in...</option>
+              <option>GST Registration</option>
+              <option>Company Registration</option>
+              <option>ITR / Tax</option>
+            </select>
+          </div>
+          <button class="cta" style="width:100%">Get Started</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="testimonials">
+      <h2>What Our Clients Say</h2>
+      <div class="testimonial-list" id="testi">
+        <div class="testimonial">
+          <div style="font-size:14px">"Great experience, very knowledgeable team. Highly recommended."</div>
+          <div class="test-footer">
+            <div class="avatar"></div>
+            <div>
+              <div style="font-weight:700">Happy Client</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial">
+          <div style="font-size:14px">"Prompt reply and smooth processing. Very satisfied with the work."</div>
+          <div class="test-footer">
+            <div class="avatar"></div>
+            <div>
+              <div style="font-weight:700">Business Owner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="two-col" id="faq">
+      <div>
+        <h3>Frequently Asked Questions</h3>
+        <div class="faq-item">
+          <strong>What services do you offer?</strong>
+          <p style="color:var(--muted)">We connect businesses with financial professionals for tax, accounting and compliance.</p>
+        </div>
+        <div class="faq-item">
+          <strong>How long does GST registration take?</strong>
+          <p style="color:var(--muted)">Typical timelines vary depending on documents submitted.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3>From the Blog</h3>
+        <div class="card" style="margin-bottom:12px">
+          <h4 style="margin:0 0 6px">Business Ideas For 2025</h4>
+          <p style="margin:0;color:var(--muted)">Spot opportunities and shape your next venture.</p>
+        </div>
+        <div class="card">
+          <h4 style="margin:0 0 6px">LLP Registration Documents</h4>
+          <p style="margin:0;color:var(--muted)">Checklist to streamline your incorporation process.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;gap:20px;justify-content:space-between;align-items:flex-start">
+      <div style="max-width:420px">
+        <h3>Finance Demo</h3>
+        <p style="color:#d6e6ff">Trusted expertise · Transparent pricing · Personalized solutions</p>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <ul style="list-style:none;padding:0;margin:0;color:#d6e6ff">
+          <li>GST</li>
+          <li>ITR</li>
+          <li>Trademark Registration</li>
+          <li>FSSAI</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>About</h4>
+        <ul style="list-style:none;padding:0;margin:0;color:#d6e6ff">
+          <li>Home</li>
+          <li>About Us</li>
+          <li>Blogs</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const el=document.getElementById('testi');
+      let pos=0;
+      setInterval(()=>{
+        pos += 310;
+        if(pos >= el.scrollWidth) pos = 0;
+        el.scrollTo({left:pos,behavior:'smooth'});
+      },3500);
+    })();
+  </script>
+</body>
+</html>
+<!-- Header Contact -->
+<div style="text-align:right; font-size:14px; padding:5px 20px; background:#f5f5f5;">
+    📞 <a href="tel:8271003043" style="text-decoration:none; color:#333;">8271003043</a> | 
+    <a href="tel:9654153998" style="text-decoration:none; color:#333;">9654153998</a>
+</div>
+
+<!-- Footer Contact -->
+<footer style="background:#222; color:#fff; padding:20px; text-align:center;">
+    <p>📞 Contact Us: 
+        <a href="tel:8271003043" style="color:#fff; text-decoration:none;">8271003043</a> | 
+        <a href="tel:9654153998" style="color:#fff; text-decoration:none;">9654153998</a>
+    </p>
+    <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+</footer>
+
